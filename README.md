@@ -1,3 +1,8 @@
+---
+<video src="https://github.com/user-attachments/assets/6b583626-bb5e-4405-b3b8-7d31209fc311" width="600" controls></video>
+---
+
+
 # Neural Network Library
 
 A small deep-learning library written from scratch in **NumPy only**, with a command-line pipeline and a Gradio web UI on top of it. It handles image classification (MNIST), binary classification (breast cancer) and regression (bike sharing).
