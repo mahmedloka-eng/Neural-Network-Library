@@ -92,7 +92,7 @@ Datasets download automatically on first use.
 ### Web UI
 
 ```bash
-python app.py
+python app3.py
 ```
 
 Open the printed local URL (usually `http://127.0.0.1:7860`).
