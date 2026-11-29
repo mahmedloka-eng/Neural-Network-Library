@@ -1,0 +1,155 @@
+
+data_dir: "data"
+models_dir: "models"
+results_dir: "results"
+logs_dir: "logs"
+
+datasets:
+  mnist:
+    urls:
+      train_images: "https://storage.googleapis.com/cvdf-datasets/mnist/train-images-idx3-ubyte.gz"
+      train_labels: "https://storage.googleapis.com/cvdf-datasets/mnist/train-labels-idx1-ubyte.gz"
+      test_images: "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz"
+      test_labels: "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz"
+
+    files:
+      train_images: "train-images-idx3-ubyte.gz"
+      train_labels: "train-labels-idx1-ubyte.gz"
+      test_images: "t10k-images-idx3-ubyte.gz"
+      test_labels: "t10k-labels-idx1-ubyte.gz"
+
+    classes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  
+  breast_cancer:
+    url:
+      data: "https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data"
+    files:
+      data: "wdbc.data"
+    target_encoding:
+      M: 1
+      B: 0
+    classes: [0,1]
+
+  bike_sharing:
+    url: "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip"
+
+    files:
+      archive: "bike_sharing_dataset.zip"
+      data: "hour.csv"
+
+    feature_columns:
+      - season
+      - yr
+      - mnth
+      - hr
+      - holiday
+      - weekday
+      - workingday
+      - weathersit
+      - temp
+      - atemp
+      - hum
+      - windspeed
+
+    target_column: "cnt"
+
+
+
+data_config:
+  random_state: 42
+  test_perc : 0.2
+  val_perc : 0.1
+  stratify: true
+
+
+
+selected_architectures:
+  - simple
+
+architectures:
+  simple:
+
+    mnist:
+      layers: [null, 128, 64, 10]
+      activations: ["relu", "relu", "softmax"]
+      loss: "cce"
+      optimizer: "adam"
+      learning_rate: 0.001
+      batch_size: 64
+      epochs: 30
+      dropout_rate: 0.0
+      regularization: null
+      r_lambda: 0.0
+      scheduler: "constant"
+      scheduler_kwargs: {}
+    
+    breast_cancer:
+      layers: [null, 32, 16, 1]
+      activations: ["relu", "relu", "sigmoid"]
+      loss: "bce"
+      optimizer: "adam"
+      learning_rate: 0.001
+      batch_size: 32
+      epochs: 90
+      dropout_rate: 0.0
+      regularization: "L2"
+      r_lambda: 0.0
+      scheduler: "constant"
+      scheduler_kwargs: {}
+
+    bike_sharing:
+      layers: [null, 64, 32, 1]
+      activations: [relu, relu, linear]
+      loss: mse
+      optimizer: adam
+      learning_rate: 0.001
+      batch_size: 64
+      epochs: 69
+      dropout_rate: 0.1
+      regularization: L2
+      r_lambda: 0.001
+      scheduler: constant
+      scheduler_kwargs: {}
+
+  deep:
+    mnist:
+      layers: [null, 128, 256, 64, 10]
+      activations: ["relu", "relu", "relu", "softmax"]
+      loss: "cce"
+      optimizer: "adam"
+      learning_rate: 0.001
+      batch_size: 64
+      epochs: 50
+      dropout_rate: 0.0
+      regularization: null
+      r_lambda: 0.0
+      scheduler: "constant"
+      scheduler_kwargs: {}
+    
+    breast_cancer:
+      layers: [null, 32, 64, 16, 1]
+      activations: ["relu", "relu", "relu", "sigmoid"]
+      loss: "bce"
+      optimizer: "adam"
+      learning_rate: 0.001
+      batch_size: 32
+      epochs: 99
+      dropout_rate: 0.0
+      regularization: "L2"
+      r_lambda: 0.0
+      scheduler: "constant"
+      scheduler_kwargs: {}
+
+    bike_sharing:
+      layers: [null, 128, 64, 32, 1]
+      activations: [relu, relu, relu, linear]
+      loss: mse
+      optimizer: adam
+      learning_rate: 0.001
+      batch_size: 64
+      epochs: 99
+      dropout_rate: 0.1
+      regularization: L2
+      r_lambda: 0.001
+      scheduler: constant
+      scheduler_kwargs: {}

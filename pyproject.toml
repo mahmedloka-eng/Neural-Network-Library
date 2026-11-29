@@ -1,0 +1,27 @@
+[project]
+name = "mini-li"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "MoAhmemad Loka", email = "mahmedloka.eng@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "gradio>=3.36.1",
+    "joblib>=1.6.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pandas>=3.1.0",
+    "pillow>=13.0.0",
+    "plotly>=7.1.0",
+    "scikit-learn>=1.9.1",
+    "seaborn>=0.13.2",
+]
+
+[project.scripts]
+mini-li = "mini_li:main"
+
+[build-system]
+requires = ["uv_build>=0.12.8,<0.13.0"]
+build-backend = "uv_build"
