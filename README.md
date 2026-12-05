@@ -88,6 +88,8 @@ Requires Python 3.12 (developed with [uv](https://docs.astral.sh/uv/)).
 ```bash
 uv venv
 uv pip install numpy pyyaml tqdm matplotlib pillow gradio
+or
+uv sync
 ```
 
 Datasets download automatically on first use.
